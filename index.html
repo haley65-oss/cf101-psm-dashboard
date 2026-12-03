@@ -151,7 +151,9 @@ function selected() { return current().groups[groupSelect.value]; }
 function metricsBand(item) { return item.metrics.PMC != null && item.metrics.PME != null ? `${money(item.metrics.PMC)}–${money(item.metrics.PME)}` : '—'; }
 
 function renderControls() {
+  const selectedProduct = productSelect.value;
   productSelect.innerHTML = Object.entries(DATA.products).map(([key, value]) => `<option value="${key}">${esc(value.label)}</option>`).join('');
+  if (selectedProduct && DATA.products[selectedProduct]) productSelect.value = selectedProduct;
   groupSelect.innerHTML = Object.entries(current().groups).map(([key, value]) => `<option value="${key}">${esc(value.label)}</option>`).join('');
 }
 
